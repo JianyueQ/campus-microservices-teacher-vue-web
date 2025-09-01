@@ -68,7 +68,7 @@ import {Minus, Plus, RefreshLeft, RefreshRight, Upload} from '@element-plus/icon
 
 import {getCurrentInstance, onMounted, reactive, ref, watch} from "vue";
 import {useUserInfoStore} from "@/stores/user.js";
-import {userUpdateSercice} from "@/api/user.js";
+import {userUpdateService} from "@/api/user.js";
 import Default from "@/assets/images/default.png";
 
 const userStore = useUserInfoStore().getInfo();
@@ -84,7 +84,7 @@ const title = ref("修改头像")
 
 //图片裁剪数据
 const options = reactive({
-  img: userInfo.info.imagesUrl,     // 裁剪图片的地址
+  img: userInfo.info.avatar,     // 裁剪图片的地址
   autoCrop: true,            // 是否默认生成截图框
   autoCropWidth: 200,        // 默认生成截图框宽度
   autoCropHeight: 200,       // 默认生成截图框高度
@@ -147,13 +147,12 @@ function uploadImg() {
       open.value = false
       const newImageUrl = response.data;
       options.img = newImageUrl;
-      // options.img = response.data
-      userStore.imagesUrl = options.img
-      userInfo.setInfo({ ...userStore, imagesUrl: newImageUrl }); // 更新全局状态中的头像字段
+      userStore.avatar = options.img
+      userInfo.setInfo({ ...userStore, avatar: newImageUrl }); // 更新全局状态中的头像字段
       proxy.$modal.msgSuccess("修改成功")
       visible.value = false
       //将图片的url路径上传到用户信息
-      userUpdateSercice({imagesUrl: options.img});
+      userUpdateService({avatar: options.img});
     })
   })
 }
@@ -165,12 +164,12 @@ function realTime(data) {
 
 /** 关闭窗口 */
 function closeDialog() {
-  options.img = userStore.imagesUrl
+  options.img = userStore.avatar
   options.visible = false
 }
 
 watch(
-    () => userInfo.info.imagesUrl,
+    () => userInfo.info.avatar,
     (newUrl) => {
       options.img = newUrl || Default;
     }

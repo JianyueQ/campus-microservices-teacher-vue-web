@@ -18,9 +18,9 @@
                   <el-icon>
                     <user/>
                   </el-icon>
-                  用户昵称
+                  真实姓名
                 </div>
-                <div class="pull-right">{{ userData.name }}</div>
+                <div class="pull-right">{{ userData.realName }}</div>
               </li>
               <li class="list-group-item">
                 <div>
@@ -29,34 +29,83 @@
                   </el-icon>
                   手机号码
                 </div>
-                <div class="pull-right">{{ userData.contactInfo }}</div>
+                <div class="pull-right">{{ userData.phone }}</div>
               </li>
               <li class="list-group-item">
                 <div>
                   <el-icon>
                     <Message/>
                   </el-icon>
-                  用户邮箱
+                  邮箱
                 </div>
                 <div class="pull-right">{{ userData.email }}</div>
               </li>
               <li class="list-group-item">
                 <div>
                   <el-icon>
-                    <Avatar/>
+                    <StarFilled/>
                   </el-icon>
-                  所属角色
+                  用户类型
                 </div>
-                <div class="pull-right">{{ userData.userType }}</div>
+                <div class="pull-right">{{ roleMap(userData.userType) }}</div>
               </li>
               <li class="list-group-item">
                 <div>
                   <el-icon>
-                    <Timer/>
+                    <School/>
                   </el-icon>
-                  创建日期
+                  工号
                 </div>
-                <div class="pull-right">{{ userData.createTime }}</div>
+                <div class="pull-right">{{ userData.teacherNo }}</div>
+              </li>
+              <li class="list-group-item">
+                <div>
+                  <el-icon>
+                    <School/>
+                  </el-icon>
+                  学院
+                </div>
+                <div class="pull-right">{{ userData.collegeName }}</div>
+              </li>
+              <li class="list-group-item">
+                <div>
+                  <el-icon>
+                    <School/>
+                  </el-icon>
+                  专业
+                </div>
+                <div class="pull-right">{{ userData.majorName }}</div>
+              </li>
+              <li class="list-group-item">
+                <div>
+                  <el-icon>
+                    <Promotion/>
+                  </el-icon>
+                  职称
+                </div>
+                <div class="pull-right">{{ userData.title }}</div>
+              </li>
+              <li class="list-group-item">
+                <div>
+                  <el-icon>
+                    <Reading/>
+                  </el-icon>
+                  入职日期
+                </div>
+                <div class="pull-right">{{ userData.hireDate }}</div>
+              </li>
+              <li class="list-group-item">
+                <div>
+                  <el-icon>
+                    <Loading/>
+                  </el-icon>
+                  在职状态
+                </div>
+                <div class="pull-right">
+                  <el-tag :type="getStatusType(userData.status)">
+                    {{ getStatusName(userData.status) }}
+                  </el-tag>
+                </div>
               </li>
             </ul>
           </div>
@@ -84,12 +133,11 @@
 </template>
 <script setup>
 import UserInfo from "@/views/userIndex/UserInfo.vue";
-import {onMounted, ref, watch} from "vue";
+import {ref} from "vue";
 import {useRoute} from "vue-router";
 import UserResetPassword from "@/views/userIndex/UserResetPassword.vue";
-import {Avatar, Message, Phone, Promotion, Timer, User} from "@element-plus/icons-vue";
+import {Loading, Message, Phone, Promotion, Reading, School, StarFilled, User} from "@element-plus/icons-vue";
 import {useUserInfoStore} from '@/stores/user';
-import {computed} from 'vue';
 import UserAvatar from "@/views/userIndex/UserAvatar.vue";
 import {userInfoService} from "@/api/user.js";
 
@@ -98,35 +146,69 @@ const route = useRoute()
 const store = useUserInfoStore();
 
 
-const userData = ref(
-    {
-      name: "",
-      contactInfo: "",
-      email: "",
-      sex: "",
-      imagesUrl: "",
-      createTime: "",
-      userType: "",
-    }
-)
-const roleMap = {
-  admin: '普通管理员',
-  superAdmin: '超级管理员'
+const userData = ref({
+  realName: '',
+  phone: '',
+  email: '',
+  userType: null,
+  teacherNo: '',
+  collegeName: '',
+  majorName: '',
+  title: '',
+  hireDate: '',
+  status: null
+})
+//处理用户类型
+const roleMap = (userType) => {
+  switch (userType) {
+    case 2:
+      return '教师';
+    default:
+      return '';
+  }
+}
+// 获取状态标签类型
+const getStatusType = (status) => {
+  switch (status) {
+    case 1:
+      return 'success'; // 绿色
+    case 2:
+      return 'danger'; // 红色
+    case 3:
+      return 'info'; // 灰色
+    default:
+      return '';
+  }
 };
+//处理学籍状态
+const getStatusName = (status) => {
+  //在职状态（1:在职, 2:离职, 3:退休）
+  switch (status) {
+    case 1:
+      return '在职';
+    case 2:
+      return '离职';
+    case 3:
+      return '退休';
+    default:
+      return '未知状态';
+  }
+}
 
 //获取用户信息
 const getUserInfo = async () => {
   const result = await userInfoService();
-  const roleName = computed(() => {
-    return roleMap[result.data.position] || '未知角色';
-  });
   userData.value = {
-    name: result.data.name,
-    contactInfo: result.data.contactInfo,
+    realName: result.data.realName,
+    phone: result.data.phone,
     email: result.data.email,
-    sex: result.data.sex,
-    userType: roleName,
-    createTime: result.data.createTime,
+    userType: result.data.userType,
+    teacherNo: result.data.teacherNo,
+    collegeName: result.data.collegeName,
+    majorName: result.data.majorName,
+    title: result.data.title,
+    hireDate: result.data.hireDate,
+    status: result.data.status
   }
   useUserInfoStore().setInfo(result.data);
 }
@@ -143,38 +225,6 @@ getUserInfo();
         justify-content: center;
         margin-bottom: 20px;
         position: relative;
-
-        //.el-avatar {
-        //  cursor: pointer;
-        //  transition: filter 0.3s;
-        //}
-
-        //.plus-icon {
-        //  position: absolute;
-        //  top: 50%;
-        //  left: 50%;
-        //  transform: translate(-50%, -50%);
-        //  font-size: 24px;
-        //  color: #ffffff;
-        //  background-color: rgba(0, 0, 0, 0.7);
-        //  border-radius: 50%;
-        //  width: 40px;
-        //  height: 40px;
-        //  display: flex;
-        //  align-items: center;
-        //  justify-content: center;
-        //  opacity: 0;
-        //  transition: opacity 0.3s;
-        //
-        //  // 鼠标悬停时显示 + 号图标
-        //  .avatar-container:hover & {
-        //    opacity: 1  !important;
-        //  }
-        //}
-        // 鼠标悬停时头像变暗
-        //&:hover .el-avatar {
-        //  filter: brightness(0.7);
-        //}
       }
 
       .list-group {

@@ -43,19 +43,16 @@ const ChecknewPassword = (rule, value, callback) => {
 const rules = {
   oldPassword: [
     {required: true, message: "请输入旧密码", trigger: "blur"},
-    {
-      min: 5,
-      max: 16,
-      message: "格式不正确,长度应该为5~16位",
-      trigger: "blur",
-    },
+    //密码只能为数字和字母
+    {pattern: /^[a-zA-Z0-9]+$/, message: "密码只能为数字和字母"}
   ],
   newPassword: [
     {
       required: true, validator: ChecknewPassword, trigger: "blur"
     },
+    {pattern: /^[a-zA-Z0-9]+$/, message: "密码只能为数字和字母"}
   ],
-  rePassword: [{required: true, validator: CheckRePassword, trigger: "blur"}],
+  rePassword: [{required: true, validator: CheckRePassword, trigger: "blur"},{pattern: /^[a-zA-Z0-9]+$/, message: "密码只能为数字和字母"}],
 }
 
 //密码的数据模型

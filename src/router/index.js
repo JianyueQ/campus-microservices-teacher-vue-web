@@ -13,7 +13,10 @@ import ResourceManagement from "@/views/resource/ResourceManagement.vue";
 import DataAnalysis from "@/views/analysis/DataAnalysis.vue";
 import UserIndex from "@/views/userIndex/UserIndex.vue";
 import AttendanceManagement from "@/views/attendance/AttendanceManagement.vue";
-
+// 导入token和用户信息store
+import { useTokenStore } from '@/stores/token';
+import { useUserInfoStore } from '@/stores/user';
+import CourseClassManagement from "@/views/course/CourseClassManagement.vue";
 
 //定义路由关系
 const routes = [
@@ -48,6 +51,11 @@ const routes = [
                 component: CourseManagement,
                 meta: {title: '课程管理', requiresAuth: true}
             },
+            {
+                path: '/course/class',
+                component: CourseClassManagement,
+                meta: {title: '课程班级管理', requiresAuth: true}
+            },
             {   path: '/score',
                 component: ScoreManagement,
                 meta: {title: '成绩管理', requiresAuth: true}
@@ -80,6 +88,30 @@ const router = createRouter({
     history: createWebHistory(),
     routes: routes,
 })
+
+// 添加导航守卫
+router.beforeEach((to, from, next) => {
+    // 如果访问的是登录页面，直接放行
+    if (to.path === '/login') {
+        next();
+        return;
+    }
+
+    // 检查是否需要认证
+    if (to.meta.requiresAuth) {
+        const tokenStore = useTokenStore();
+        const userInfoStore = useUserInfoStore();
+
+        // 如果没有token或用户信息，跳转到登录页
+        if (!tokenStore.token || !userInfoStore.info || Object.keys(userInfoStore.info).length === 0) {
+            next('/login');
+            return;
+        }
+    }
+
+    // 其他情况正常放行
+    next();
+});
 
 //导出路由器
 export default router

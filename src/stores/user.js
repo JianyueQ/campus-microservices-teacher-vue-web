@@ -3,17 +3,7 @@ import {computed, ref} from 'vue'
 
 export const useUserInfoStore = defineStore('userInfo', () => {
     //定义用户信息
-    const info = ref({
-        id: '',
-        name: '',
-        imagesUrl: '',
-        email: '',
-        contactInfo: '',
-        sex: '',
-        userType: '',
-        createTime: '',
-        superAdmin: '',
-    })
+    const info = ref({})
     //定义修改用户信息的方法
     const setInfo = (newInfo) => {
         info.value = newInfo;

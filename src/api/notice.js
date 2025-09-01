@@ -1,45 +1,22 @@
-// src/api/notice.js
 import request from "@/utils/request";
 
 /**
- * 分页查询公告信息
+ * 获取公告列表
  */
-export const getNoticeListService = (params) => {
-    return request.get('/admin/announcement', { params });
-};
+export const getAnnouncementListService = (params) => {
+    return request.get('/teacher/announcement/list', { params });
+}
 
 /**
- * 新增公告
+ * 获取公告详情
  */
-export const addNoticeService = (data) => {
-    return request.post('/admin/announcement', data);
-};
+export const getAnnouncementByIdService = (id) => {
+    return request.get(`/teacher/announcement/${id}`);
+}
 
 /**
- * 修改公告信息
+ * 获取公告的浏览数量
  */
-export const updateNoticeService = (data) => {
-    return request.put('/admin/announcement', data);
-};
-
-/**
- * 根据ID获取公告信息
- */
-export const getNoticeByIdService = (id) => {
-    return request.get(`/admin/announcement/${id}`);
-};
-
-/**
- * 删除公告（支持批量）
- */
-export const deleteNoticeService = (ids) => {
-    if (!ids || ids.length === 0) {
-        return Promise.reject(new Error('请选择要删除的公告'));
-    }
-    const idsStr = ids.join(',');
-    return request.delete('/admin/announcement', {
-        params: {
-            ids: idsStr
-        }
-    });
-};
+export const getAnnouncementViewCountService = (id) => {
+    return request.get(`/teacher/announcement/browseCount/${id}`);
+}

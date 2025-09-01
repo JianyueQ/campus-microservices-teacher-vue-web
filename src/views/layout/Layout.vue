@@ -6,13 +6,13 @@
         <!-- 添加侧边栏Logo和系统名称 -->
         <div class="sidebar-header">
           <img src="@/assets/logo/logo.png" alt="Logo" class="logo">
-          <span class="system-name">校园微服务后台</span>
+          <span class="system-name">校园微服务平台</span>
         </div>
         <el-menu-item index="/notice">
           <el-icon>
             <Comment/>
           </el-icon>
-          <template #title><span>通知发布</span></template>
+          <template #title><span>通知</span></template>
         </el-menu-item>
         <el-sub-menu index="/data">
           <template #title>
@@ -82,8 +82,8 @@
             <div class="avatar-container">
               <el-dropdown placement="bottom-end" @command="handleCommand">
                 <span class="el-dropdown__box">
-                  <el-avatar :src="userStore.info.imagesUrl || Default" class="avatar"/>
-                  <strong class="username">{{ userData.name }}</strong>
+                  <el-avatar :src="userStore.info.avatar || Default" class="avatar"/>
+                  <strong class="username">{{ userData.realName }}</strong>
                 </span>
                 <template #dropdown>
                   <el-dropdown-menu>
@@ -116,7 +116,7 @@
           </router-view>
         </el-main>
         <!-- 底栏容器 -->
-        <el-footer> 校园微服务后台管理 ©2025 Created by JianYue</el-footer>
+        <el-footer> 校园微服务后台管理 ©2025 Created by Wei Jiajun</el-footer>
       </el-container>
     </el-container>
   </div>
@@ -144,22 +144,11 @@ import {useTokenStore} from "@/stores/token.js";
 import {provide, ref, watch} from "vue";
 
 const TokenStore = useTokenStore();
-const getUserInfo = useUserInfoStore().getInfo();
 const userStore = useUserInfoStore();
 const removeUserInfo = useUserInfoStore();
 const router = useRouter();
 const route = useRoute();
-const userData = ref(
-    {
-      name: getUserInfo.name,
-      imagesUrl: getUserInfo.imagesUrl,
-      email: getUserInfo.email,
-      contactInfo: getUserInfo.contactInfo,
-      sex: getUserInfo.sex,
-      userType: getUserInfo.userType,
-      createTime: getUserInfo.createTime
-    }
-)
+const userData = ref({})
 
 const userInfo = async () => {
   // 调用查询用户信息接口,将信息存入持久化存储

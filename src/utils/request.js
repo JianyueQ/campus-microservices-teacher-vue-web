@@ -17,7 +17,7 @@ instance.interceptors.request.use(
     (config) => {
         const tokenStore = useTokenStore();
         if (tokenStore.token) {
-            config.headers.Authentication = tokenStore.token
+            config.headers.Authentications = tokenStore.token
         }
         return config;
     },
@@ -29,6 +29,10 @@ instance.interceptors.request.use(
 //添加响应拦截器
 instance.interceptors.response.use(
     result => {
+        // 如果是blob类型，直接返回，不进行统一处理
+        if (result.config.responseType === 'blob') {
+            return result;
+        }
         if (result.data.code === 1) {
             return result.data;
         } else if (result.data.code === 0) {
