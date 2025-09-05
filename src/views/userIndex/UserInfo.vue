@@ -35,7 +35,7 @@ const removeTab = inject('removeTab');
 const closeForm = () => {
   // 移除当前标签页
   if (removeTab) {
-    removeTab('/user/index');
+    removeTab('/StudentManagement/index');
   }
   // 返回到上一个页面或默认页面
   router.go(-1);

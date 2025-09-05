@@ -34,7 +34,7 @@
             <span>成绩分析</span>
           </el-menu-item>
         </el-sub-menu>
-        <el-menu-item index="/userManagement">
+        <el-menu-item index="/studentManagement">
           <el-icon>
             <User/>
           </el-icon>
@@ -274,7 +274,7 @@ const handleCommand = (command) => {
 
     })
   } else if (command === 'index') {
-    router.push('/user/index')
+    router.push('/StudentManagement/index')
   }
 }
 

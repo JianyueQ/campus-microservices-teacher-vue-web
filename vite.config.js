@@ -33,6 +33,12 @@ export default defineConfig({
                 target: 'http://127.0.0.1:8888',  //获取后台所在的源
                 changeOrigin: true,  //修改源
                 rewrite: (path) => path.replace(/^\/api/, '')  // 将/api替换为空字符串
+            },
+            '/websocket': {
+                target: 'http://127.0.0.1:8888',
+                changeOrigin: true,
+                ws: true, // 启用WebSocket代理
+                rewrite: (path) => path.replace(/^\/websocket/, '/websocket')
             }
         },
         allowedHosts: [

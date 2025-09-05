@@ -6,7 +6,7 @@ import index from "@/views/layout/index.vue";
 import Login from "@/views/Login.vue";
 import NotFound from "@/views/error/404.vue"
 import AttendanceStatistics from "@/views/attendance/AttendanceStatistics.vue";
-import UserManagement from "@/views/user/UserManagement.vue";
+import StudentManagement from "@/views/StudentManagement/StudentManagement.vue";
 import CourseManagement from "@/views/course/CourseManagement.vue";
 import ScoreManagement from "@/views/score/ScoreManagement.vue";
 import ResourceManagement from "@/views/resource/ResourceManagement.vue";
@@ -42,8 +42,8 @@ const routes = [
                 ]
             },
             {
-                path: '/userManagement',
-                component: UserManagement,
+                path: '/studentManagement',
+                component: StudentManagement,
                 meta: {title: '学生管理', requiresAuth: true}
             },
             {
@@ -69,7 +69,7 @@ const routes = [
                 meta: {title: '考勤管理', requiresAuth: true}
             },
             {
-                path: '/user/index',
+                path: '/StudentManagement/index',
                 component: UserIndex,
                 meta: {title: '个人中心', requiresAuth: true}
             },

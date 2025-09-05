@@ -63,7 +63,7 @@
 
       <!-- 操作按钮区域 -->
       <el-row :gutter="10" class="mb8">
-        <el-col :span="1.5" :offset="13.5">
+        <el-col :span="1.5" :offset="22">
           <el-tooltip content="刷新" placement="top">
             <el-button :icon="Refresh" circle @click="refreshData"></el-button>
           </el-tooltip>

@@ -10,5 +10,5 @@ export const getStudentListService = (params) => {
  * 查询课程列表
  */
 export const getCourseListService = (params) => {
-    return request.get('/teacher/student/course/list', {params});
+    return request.get('/teacher/course/courseList', {params});
 }
