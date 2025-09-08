@@ -49,3 +49,35 @@ export const updateStudentAttendanceStatusService = (data) => {
     return request.put('/teacher/attendance/updateStatus', data);
 }
 
+
+
+
+
+
+/**
+ * 获取考勤统计数据
+ */
+export const getAttendanceStatisticsService = (courseId) => {
+    return request.get('/teacher/data/statistics', { params: { courseId } });
+}
+
+/**
+ * 获取迟到学生列表
+ */
+export const getLateStudentsService = (courseId) => {
+    return request.get('/teacher/data/lateStudents', { params: { courseId } });
+}
+
+/**
+ * 获取未签到学生列表
+ */
+export const getAbsentStudentsService = (courseId) => {
+    return request.get('/teacher/data/absentStudents', { params: { courseId } });
+}
+
+/**
+ * 获取请假学生列表
+ */
+export const getLeaveStudentsService = (courseId) => {
+    return request.get('/teacher/data/leaveStudents', { params: { courseId } });
+}

@@ -8,3 +8,14 @@ export function uploadAvatar(data) {
         }
     })
 }
+
+/**
+ * 上传教学资源文件
+ */
+export const uploadResourceFileService = (data) => {
+    return request.post('/common/uploadResource', data, {
+        headers: {
+            'Content-Type': 'multipart/form-data'
+        }
+    })
+}

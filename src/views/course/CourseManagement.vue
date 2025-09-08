@@ -42,11 +42,7 @@
           删除
         </el-button>
       </el-col>
-      <el-col :span="1.5">
-        <el-button type="warning" plain :icon="Download" @click="handleExport">导出</el-button>
-      </el-col>
-
-      <el-col :span="1.5" :offset="15">
+      <el-col :span="1.5" :offset="17">
         <el-tooltip :content="showSearch ? '隐藏搜索' : '显示搜索'" placement="top">
           <el-button plain :icon="Search" @click="toggleSearch" circle></el-button>
         </el-tooltip>

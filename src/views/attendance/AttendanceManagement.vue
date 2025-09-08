@@ -50,9 +50,9 @@
         <el-tab-pane label="进行中的考勤" name="ongoing">
           <el-table v-loading="loading" :data="ongoingAttendanceData" ref="ongoingTableRef">
             <el-table-column label="序号" align="center" type="index" width="60"/>
-            <el-table-column label="课程名称" align="center" prop="courseName" />
-            <el-table-column label="教师姓名" align="center" prop="teacherName" />
-            <el-table-column label="考勤类型" align="center" prop="attendanceType" >
+            <el-table-column label="课程名称" align="center" prop="courseName"/>
+            <el-table-column label="教师姓名" align="center" prop="teacherName"/>
+            <el-table-column label="考勤类型" align="center" prop="attendanceType">
               <template #default="scope">
                 <el-tag v-if="scope.row.attendanceType === 1">普通考勤</el-tag>
                 <el-tag v-else-if="scope.row.attendanceType === 2" type="warning">请假</el-tag>
@@ -60,7 +60,7 @@
                 <span v-else>未知</span>
               </template>
             </el-table-column>
-            <el-table-column label="签到方式" align="center" prop="signInType" >
+            <el-table-column label="签到方式" align="center" prop="signInType">
               <template #default="scope">
                 <el-tag v-if="scope.row.signInType === 1">位置签到</el-tag>
                 <el-tag v-else-if="scope.row.signInType === 3" type="success">密码签到</el-tag>
@@ -84,8 +84,8 @@
         <el-tab-pane label="历史考勤记录" name="history">
           <el-table v-loading="loading" :data="historyAttendanceData" ref="historyTableRef">
             <el-table-column label="序号" align="center" type="index" width="60"/>
-            <el-table-column label="课程名称" align="center" prop="courseName" />
-            <el-table-column label="教师姓名" align="center" prop="teacherName" />
+            <el-table-column label="课程名称" align="center" prop="courseName"/>
+            <el-table-column label="教师姓名" align="center" prop="teacherName"/>
             <el-table-column label="考勤类型" align="center" prop="attendanceType">
               <template #default="scope">
                 <el-tag v-if="scope.row.attendanceType === 1">普通考勤</el-tag>
@@ -190,12 +190,13 @@
     </el-dialog>
 
     <!-- 查看签到情况对话框 -->
-    <el-dialog v-model="recordDialogVisible" title="查看签到情况" style="width: 800px; height: 600px" @close="handleRecordDialogClose" class="attendance-record-dialog">
+    <el-dialog v-model="recordDialogVisible" title="查看签到情况" style="width: 800px; height: 600px"
+               @close="handleRecordDialogClose" class="attendance-record-dialog">
       <el-tabs v-model="recordActiveTab" @tab-change="handleRecordTabChange">
         <el-tab-pane label="已签到" name="signed">
           <div class="student-grid-container">
             <div v-if="signedStudents.length === 0" class="no-data">
-              <el-empty description="暂无已签到学生" />
+              <el-empty description="暂无已签到学生"/>
             </div>
             <div v-else class="student-grid">
               <div v-for="student in signedStudents" :key="student.id" class="student-card">
@@ -213,31 +214,32 @@
         <el-tab-pane label="未签到" name="unsigned">
           <div class="student-grid-container">
             <div v-if="unsignedStudents.length === 0" class="no-data">
-              <el-empty description="暂无未签到学生" />
+              <el-empty description="暂无未签到学生"/>
             </div>
             <div v-else class="student-grid">
-<!--              <div v-for="student in unsignedStudents" :key="student.id" class="student-card" @mouseenter="showStatusOptions(student)" @mouseleave="hideStatusOptions">-->
-<!--                <el-avatar :src="student.avatar" size="large"></el-avatar>-->
-<!--                <div class="student-name">{{ student.studentName }}</div>-->
-<!--                <div class="student-status">-->
-<!--                  <el-tag type="danger">未签到</el-tag>-->
-<!--                </div>-->
+              <!--              <div v-for="student in unsignedStudents" :key="student.id" class="student-card" @mouseenter="showStatusOptions(student)" @mouseleave="hideStatusOptions">-->
+              <!--                <el-avatar :src="student.avatar" size="large"></el-avatar>-->
+              <!--                <div class="student-name">{{ student.studentName }}</div>-->
+              <!--                <div class="student-status">-->
+              <!--                  <el-tag type="danger">未签到</el-tag>-->
+              <!--                </div>-->
 
-<!--                &lt;!&ndash; 状态选择下拉菜单 &ndash;&gt;-->
-<!--                <div v-if="student.showOptions" class="status-options-dropdown">-->
-<!--                  <div class="dropdown-item" @click="updateStudentStatus(student, 1)">-->
-<!--                    <el-tag type="success">已签到</el-tag>-->
-<!--                  </div>-->
-<!--                  <div class="dropdown-item" @click="updateStudentStatus(student, 2)">-->
-<!--                    <el-tag type="warning">迟到</el-tag>-->
-<!--                  </div>-->
-<!--                  <div class="dropdown-item" @click="updateStudentStatus(student, 4)">-->
-<!--                    <el-tag type="info">请假</el-tag>-->
-<!--                  </div>-->
-<!--                </div>-->
-<!--              </div>-->
+              <!--                &lt;!&ndash; 状态选择下拉菜单 &ndash;&gt;-->
+              <!--                <div v-if="student.showOptions" class="status-options-dropdown">-->
+              <!--                  <div class="dropdown-item" @click="updateStudentStatus(student, 1)">-->
+              <!--                    <el-tag type="success">已签到</el-tag>-->
+              <!--                  </div>-->
+              <!--                  <div class="dropdown-item" @click="updateStudentStatus(student, 2)">-->
+              <!--                    <el-tag type="warning">迟到</el-tag>-->
+              <!--                  </div>-->
+              <!--                  <div class="dropdown-item" @click="updateStudentStatus(student, 4)">-->
+              <!--                    <el-tag type="info">请假</el-tag>-->
+              <!--                  </div>-->
+              <!--                </div>-->
+              <!--              </div>-->
               <!-- 未签到学生卡片 -->
-              <div v-for="student in unsignedStudents" :key="student.id" class="student-card" @mouseenter="showStatusOptions(student)" @mouseleave="hideStatusOptions">
+              <div v-for="student in unsignedStudents" :key="student.id" class="student-card"
+                   @mouseenter="showStatusOptions(student)" @mouseleave="hideStatusOptions">
                 <el-avatar :src="student.avatar" size="large"></el-avatar>
                 <div class="student-name">{{ student.studentName }}</div>
                 <div class="student-status">
@@ -271,9 +273,12 @@ import {Delete, Plus, Refresh, Search, View} from '@element-plus/icons-vue'
 import {ElMessage, ElMessageBox} from "element-plus";
 import {
   endAttendanceService,
-  getAttendanceInitiateListService, getAttendanceRecordListService, getAttendanceRemainingTimeService,
+  getAttendanceInitiateListService,
+  getAttendanceRecordListService,
+  getAttendanceRemainingTimeService,
   getCourseListService,
-  initiateAttendanceService, updateStudentAttendanceStatusService
+  initiateAttendanceService,
+  updateStudentAttendanceStatusService
 } from '@/api/attendance.js'
 import {useUserInfoStore} from "@/stores/user.js";
 
@@ -294,22 +299,32 @@ const numberKeys = ref([
 // 获取学生状态类型（用于标签颜色）
 const getStudentStatusType = (status) => {
   switch (status) {
-    case 1: return 'success'  // 已签到
-    case 2: return 'warning'  // 迟到
-    case 3: return 'danger'   // 未签到
-    case 4: return 'info'     // 请假
-    default: return ''
+    case 1:
+      return 'success'  // 已签到
+    case 2:
+      return 'warning'  // 迟到
+    case 3:
+      return 'danger'   // 未签到
+    case 4:
+      return 'info'     // 请假
+    default:
+      return ''
   }
 }
 
 // 获取学生状态文本
 const getStudentStatusText = (status) => {
   switch (status) {
-    case 1: return '已签到'
-    case 2: return '迟到'
-    case 3: return '未签到'
-    case 4: return '请假'
-    default: return '未知'
+    case 1:
+      return '已签到'
+    case 2:
+      return '迟到'
+    case 3:
+      return '未签到'
+    case 4:
+      return '请假'
+    default:
+      return '未知'
   }
 }
 
@@ -527,7 +542,6 @@ const loadData = async () => {
       total.value = res.data.total || 0;
 
 
-
       // 如果有进行中的考勤，启动定时器
       if (ongoingAttendanceData.value.length > 0) {
 
@@ -599,7 +613,6 @@ const stopResize = () => {
   document.removeEventListener('mousemove', resize)
   document.removeEventListener('mouseup', stopResize)
 }
-
 
 
 // 加载课程树形结构数据
@@ -1266,6 +1279,7 @@ watch(() => initiateForm.signInType, (newVal, oldVal) => {
     color: #333;
   }
 }
+
 // 学生网格布局样式
 .student-grid-container {
   max-height: 400px;
