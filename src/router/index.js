@@ -17,6 +17,7 @@ import AttendanceManagement from "@/views/attendance/AttendanceManagement.vue";
 import { useTokenStore } from '@/stores/token';
 import { useUserInfoStore } from '@/stores/user';
 import CourseClassManagement from "@/views/course/CourseClassManagement.vue";
+import Qa from "@/views/qa/Qa.vue";
 
 //定义路由关系
 const routes = [
@@ -67,6 +68,11 @@ const routes = [
             {   path: '/attendanceManagement',
                 component: AttendanceManagement,
                 meta: {title: '考勤管理', requiresAuth: true}
+            },
+            {
+                path: '/Qa',
+                component: Qa,
+                meta: {title: 'AI助手', requiresAuth: true}
             },
             {
                 path: '/StudentManagement/index',

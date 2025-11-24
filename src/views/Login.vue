@@ -3,7 +3,7 @@
   <div class="login-container">
     <el-form ref="form" autocomplete="off" :model="loginData" :rules="rules">
       <div class="title">
-        <span>校园微服务系统-教师端</span>
+        <span>课程通-教师端</span>
       </div>
       <el-form-item prop="username">
         <el-input :prefix-icon="User" placeholder="请输入用户名" type="username"

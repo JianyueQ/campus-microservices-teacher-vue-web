@@ -6,7 +6,7 @@
         <!-- 添加侧边栏Logo和系统名称 -->
         <div class="sidebar-header">
           <img src="@/assets/logo/logo.png" alt="Logo" class="logo">
-          <span class="system-name">校园微服务平台</span>
+          <span class="system-name">课程通平台</span>
         </div>
         <el-menu-item index="/notice">
           <el-icon>
@@ -61,6 +61,12 @@
         <el-menu-item index="/attendanceManagement">
           <el-icon><School /></el-icon>
           <span>考勤管理</span>
+        </el-menu-item>
+        <el-menu-item index="/qa">
+          <el-icon>
+            <StarFilled/>
+          </el-icon>
+          <span>AI助手</span>
         </el-menu-item>
       </el-menu>
       <!-- 右侧侧边栏 -->
@@ -131,7 +137,7 @@ import {
   Histogram,
   Link,
   PieChart,
-  School,
+  School, StarFilled,
   SwitchButton,
   User,
 } from "@element-plus/icons-vue";

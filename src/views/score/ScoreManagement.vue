@@ -20,6 +20,7 @@
               @node-click="handleNodeClick"
               :filter-node-method="filterNode"
               ref="courseTreeRef"
+              @node-expand="handleNodeExpand"
           >
           </el-tree>
         </div>
@@ -141,7 +142,12 @@
 import {onMounted, reactive, ref, watch} from 'vue'
 import {ElMessage} from 'element-plus'
 import {Search} from '@element-plus/icons-vue'
-import {addGradeService, getCourseStudentTreeService, getGradeByCourseAndStudentService} from '@/api/score.js'
+import {
+  addGradeService,
+  getCourseStudentTreeService,
+  getGradeByCourseAndStudentService,
+  updateGradeService
+} from '@/api/score.js'
 
 // 数据相关
 const courseStudentTreeData = ref([])
@@ -161,6 +167,8 @@ const asideWidth = ref('250px')
 const isResizing = ref(false)
 const startX = ref(0)
 const startWidth = ref(0)
+// 新增：记录当前展开的节点
+const expandedNodeId = ref(null)
 
 // 表单相关
 const scoreFormRef = ref()
@@ -208,7 +216,7 @@ const loadTreeData = async () => {
         courseId: course.courseId,
         courseName: course.courseName,
         children: course.children.map(student => ({
-          id: 'student_' + student.studentId,
+          id: 'student_' + student.studentId + '_' + course.courseId, // 使用 studentId + courseId 作为唯一标识
           label: student.studentName,
           studentId: student.studentId,
           studentName: student.studentName,
@@ -248,6 +256,41 @@ const handleNodeClick = async (data) => {
       await loadStudentGrade()
     }
   }
+}
+
+// 新增：处理节点展开事件
+const handleNodeExpand = (data, node) => {
+  // 如果是课程节点，需要特殊处理
+  if (data.courseId) {
+    // 收起所有其他课程节点
+    courseStudentTreeData.value.forEach(course => {
+      if (course.id !== data.id) {
+        const courseNode = courseTreeRef.value.getNode(course.id);
+        if (courseNode) {
+          courseNode.expanded = false;
+        }
+      }
+    });
+  }
+  // 如果是学生节点，只收起其他课程的展开状态
+  else if (data.studentId) {
+    // 找到当前学生所在的课程
+    const currentCourseNode = courseTreeRef.value.getNode(data.id.split('_')[0]);
+    if (currentCourseNode) {
+      // 收起其他课程的展开状态
+      courseStudentTreeData.value.forEach(course => {
+        if (course.id !== currentCourseNode.data.id) {
+          const courseNode = courseTreeRef.value.getNode(course.id);
+          if (courseNode) {
+            courseNode.expanded = false;
+          }
+        }
+      });
+    }
+  }
+
+  // 记录当前展开的节点
+  expandedNodeId.value = data.id;
 }
 
 // 加载学生成绩信息
@@ -333,12 +376,12 @@ const submitScoreForm = () => {
           semester: scoreForm.semester
         }
 
-        // 这里应该调用保存成绩的API，根据实际情况判断是新增还是更新
+        // 调用新增成绩的API
         await addGradeService(requestData)
 
-        ElMessage.success('成绩保存成功')
+        ElMessage.success('成绩新增成功')
       } catch (error) {
-        console.error('保存成绩失败:', error)
+        console.error('新增成绩失败:', error)
       } finally {
         submitLoading.value = false
       }
