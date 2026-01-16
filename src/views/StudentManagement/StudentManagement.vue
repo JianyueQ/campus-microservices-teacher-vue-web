@@ -88,6 +88,11 @@
           </template>
         </el-table-column>
         <el-table-column label="邮箱" align="center" prop="email" width="150"/>
+                <el-table-column label="操作" align="center" width="100">
+                  <template #default="scope">
+                    <el-button type="primary" size="small" @click="startPrivateChat(scope.row)">私聊</el-button>
+                  </template>
+                </el-table-column>
       </el-table>
 
       <!-- 分页区域 -->
@@ -111,6 +116,8 @@ import {onMounted, reactive, ref, watch} from 'vue'
 import {Refresh, Search} from '@element-plus/icons-vue'
 import {ElMessage} from "element-plus";
 import {getStudentListService, getCourseListService} from '@/api/studentManagement.js'
+import {createChatSessionService} from '@/api/chat'
+import { useRouter } from 'vue-router'
 
 // 课程数据
 const courseData = ref([])
@@ -297,6 +304,35 @@ const loadTreeData = async () => {
     }
   } catch (error) {
     console.error('加载课程数据失败:', error);
+  }
+}
+
+// 获取路由实例
+const router = useRouter()
+
+// 私聊功能
+const startPrivateChat = async (student) => {
+  try {
+    const params = {
+      sessionType: 1, // 会话类型：1-私聊
+      speakStatus: 1, // 发言状态：1-正常发言
+      userId: student.id, // 用户id
+      nickname: student.realName, // 会话内昵称
+      userType: 1 // 用户类型：1-学生
+    }
+
+    const response = await createChatSessionService(params)
+
+    if (response.code === 1) {
+      // ElMessage.success('私聊会话创建成功')
+      // 跳转到聊天页面
+      router.push('/chat')
+    } else {
+      ElMessage.error(response.msg || '私聊会话创建失败')
+    }
+  } catch (error) {
+    console.error('创建私聊会话失败:', error)
+    ElMessage.error('创建私聊会话失败')
   }
 }
 

@@ -62,6 +62,12 @@
           <el-icon><School /></el-icon>
           <span>考勤管理</span>
         </el-menu-item>
+        <el-menu-item index="/chat">
+          <el-icon>
+            <Message/>
+          </el-icon>
+          <span>聊天</span>
+        </el-menu-item>
         <el-menu-item index="/qa">
           <el-icon>
             <StarFilled/>
@@ -135,7 +141,7 @@ import {
   Document,
   Folder,
   Histogram,
-  Link,
+  Link, Message,
   PieChart,
   School, StarFilled,
   SwitchButton,
